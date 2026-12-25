@@ -121,7 +121,17 @@ services. If specific packages are not defined, recursive scanning begins with t
 
 == Run the Application
 
-At this point, you can now run the application to see your code in action.
+Before the first run, add the following setting to `src/main/resources/application.properties`
+so Hibernate creates the missing tables in the local MySQL database:
+
+[source,properties]
+----
+spring.jpa.hibernate.ddl-auto=update
+----
+
+Spring Boot does not create the schema by default for a MySQL database. This setting is
+for the local example. For production, use a migration tool such as Flyway or Liquibase.
+
 You can run the main method through your IDE or from the command line.
 Note that, if you have cloned the project from the solution repository, your IDE may look in the wrong place for the `compose.yaml` file.
 You can configure your IDE to look in the correct place or you could use the command line to run the application.
@@ -191,7 +201,7 @@ include::complete/compose.yaml[]
 
 Then, you need to configure the application to connect to the database.
 The URL, username, and password should match the credentials in the docker service configuration.
-We should also configure `spring.jpa.hibernate.ddl-auto` to create (or update) the database on startup if required.
+Keep the `spring.jpa.hibernate.ddl-auto` setting from the first run for this local example.
 
 ====
 [source,properties,tabsize=2]
